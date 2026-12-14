@@ -25,6 +25,20 @@
         <ul class="checklist" id="checklist" style="margin-top:12px"></ul>
       </div>
 
+      <!-- Mon attestation : contenu mis à jour par assets/js/attestation.js -->
+      <section class="card attest-card locked" id="attestation" aria-labelledby="attest-titre" style="margin-bottom:24px">
+        <h2 style="font-size:1.2rem">Mon attestation</h2>
+        <div class="attest-row">
+          <div class="card-icon" id="attest-icon" data-icon="lock"></div>
+          <div>
+            <h3 class="attest-title" id="attest-titre">Attestation de fin de parcours</h3>
+            <p class="mb-0" id="attest-message">Terminez les trois étapes du parcours pour débloquer votre attestation.</p>
+            <ul class="checklist" id="attest-restant"></ul>
+          </div>
+          <button type="button" class="btn btn-primary" id="attest-btn" aria-describedby="attest-message" disabled>Obtenir mon attestation</button>
+        </div>
+      </section>
+
       <div class="grid grid-3">
         <a class="card card-link path-card" href="cours.html">
           <div class="card-icon" data-icon="book"></div>
@@ -53,9 +67,79 @@
   </main>
 
   <footer id="site-footer"></footer>
+
+  <!-- Formulaire d'identité de l'attestation (fenêtre modale native <dialog>).
+       Rien n'est envoyé ni enregistré : le formulaire est traité uniquement par assets/js/attestation.js. -->
+  <dialog class="attest-dialog" id="attest-dialog" aria-labelledby="attest-dialog-titre">
+    <form class="attest-form" id="attest-form" novalidate>
+      <h2 id="attest-dialog-titre">Obtenir mon attestation</h2>
+      <p class="muted">Indiquez votre prénom et votre nom tels qu'ils doivent figurer sur l'attestation. Ils ne sont ni enregistrés ni transmis : ils servent uniquement à générer le document.</p>
+      <div class="form-field">
+        <label for="attest-prenom">Prénom <span class="muted">(obligatoire)</span></label>
+        <input type="text" class="form-input" id="attest-prenom" maxlength="50" required autocomplete="off" spellcheck="false" aria-describedby="attest-prenom-erreur">
+        <p class="field-error" id="attest-prenom-erreur" aria-live="polite"></p>
+      </div>
+      <div class="form-field">
+        <label for="attest-nom">Nom <span class="muted">(obligatoire)</span></label>
+        <input type="text" class="form-input" id="attest-nom" maxlength="50" required autocomplete="off" spellcheck="false" aria-describedby="attest-nom-erreur">
+        <p class="field-error" id="attest-nom-erreur" aria-live="polite"></p>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">Générer mon attestation</button>
+        <button type="button" class="btn btn-secondary" id="attest-annuler">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Aperçu imprimable de l'attestation. Les zones data-champ sont remplies avec textContent. -->
+  <div class="attest-viewer" id="attest-viewer" role="dialog" aria-modal="true" aria-labelledby="attest-viewer-titre" hidden>
+    <div class="attest-toolbar">
+      <div class="container">
+        <p class="mb-0"><strong id="attest-viewer-titre">Aperçu de votre attestation</strong><br>
+          <span class="muted">Pour obtenir un PDF, choisissez « Enregistrer au format PDF » comme imprimante.</span></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="attest-imprimer">Imprimer / Enregistrer en PDF</button>
+          <button type="button" class="btn btn-secondary" id="attest-fermer">Fermer l'aperçu</button>
+        </div>
+      </div>
+    </div>
+
+    <article class="attest-sheet" aria-label="Attestation de fin de parcours">
+      <header class="attest-sheet-head">
+        <div class="attest-sheet-brand"><span data-icon="shield"></span>CyberGarde</div>
+        <div class="attest-sheet-org">REP International Industrie</div>
+      </header>
+
+      <div class="attest-sheet-body">
+        <p class="attest-sheet-kicker">Sensibilisation à la cybersécurité</p>
+        <h2 class="attest-sheet-title">Attestation de fin de parcours</h2>
+        <p>La présente attestation confirme que</p>
+        <p class="attest-sheet-name" data-champ="identite"></p>
+        <p>a terminé le parcours de sensibilisation à la cybersécurité proposé sur la plateforme CyberGarde de REP International Industrie.</p>
+        <p>Ce parcours comprend <span data-champ="total-fiches"></span> fiches pédagogiques, <span data-champ="total-sims"></span> simulateurs interactifs et un questionnaire de <span data-champ="total-qcm"></span> situations.</p>
+
+        <dl class="attest-sheet-facts">
+          <div><dt>Formation</dt><dd>Parcours salarié — Sensibilisation à la cybersécurité</dd></div>
+          <div><dt>Statut</dt><dd>Parcours terminé</dd></div>
+          <div><dt>Fiches de cours validées</dt><dd data-champ="fiches"></dd></div>
+          <div><dt>Simulateurs terminés</dt><dd data-champ="sims"></dd></div>
+          <div><dt>Meilleur score au questionnaire</dt><dd data-champ="score"></dd></div>
+        </dl>
+      </div>
+
+      <footer class="attest-sheet-foot">
+        <p>Date d'édition : <strong data-champ="date"></strong></p>
+        <p class="attest-sheet-note">Document édité automatiquement par la plateforme CyberGarde, à partir de la progression enregistrée dans le navigateur de l'utilisateur. Il atteste le suivi du parcours de sensibilisation et ne constitue pas une certification.</p>
+      </footer>
+    </article>
+  </div>
+
   <script src="../assets/js/storage.js"></script>
   <script src="../assets/js/ui.js"></script>
   <script src="../data/salaries-sims.js"></script>
+  <script src="../data/salaries-quiz.js"></script>
+  <script src="../assets/js/parcours-salarie.js"></script>
+  <script src="../assets/js/attestation.js"></script>
   <script src="../assets/js/pages/salaries-index.js"></script>
 </body>
 </html>

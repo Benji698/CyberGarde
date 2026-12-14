@@ -368,6 +368,82 @@ th { background: var(--surface-2); font-weight: 700; }
 .review-list li { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: .95rem; }
 .review-list li strong { display: block; }
 
+/* ---------- Parcours salarié : attestation de fin de parcours ---------- */
+.attest-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; }
+.attest-row .card-icon { margin-bottom: 0; }
+.attest-title { margin-bottom: 4px; }
+.attest-card .checklist:not(:empty) { margin-top: 10px; }
+.attest-card.locked .card-icon { background: var(--surface-2); color: var(--text-muted); }
+.attest-card.unlocked { border-color: var(--success); }
+.attest-card.unlocked .card-icon { background: var(--success-soft); color: var(--success); }
+.attest-card .tag { white-space: nowrap; }
+@media (max-width: 700px) {
+  .attest-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/* Formulaire d'identité (fenêtre modale <dialog>) */
+.attest-dialog {
+  width: min(480px, calc(100% - 32px)); padding: 24px; margin: auto;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.attest-dialog[open] { animation: fadein .2s ease; }
+.attest-dialog::backdrop { background: rgba(13, 19, 31, .6); }
+.attest-dialog h2 { font-size: 1.3rem; }
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-weight: 650; margin-bottom: 6px; }
+.form-input[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { margin: 6px 0 0; color: var(--danger); font-size: .88rem; font-weight: 600; }
+.field-error:empty { display: none; }
+
+/* Aperçu : couvre la page pendant la consultation de l'attestation */
+.attest-viewer { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: var(--bg); }
+body.attest-ouverte { overflow: hidden; }
+.attest-toolbar {
+  position: sticky; top: 0; z-index: 1; padding: 12px 0;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.attest-toolbar .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Le document : une feuille A4 blanche. Couleurs fixes du thème clair, même en thème sombre,
+   pour rester lisible à l'écran comme sur papier. */
+.attest-sheet {
+  --sheet-text: #17202e; --sheet-muted: #566378; --sheet-primary: #1f56d6;
+  --sheet-soft: #e3ebfd; --sheet-border: #d9e0ec; --sheet-accent: #0e8f86;
+  color-scheme: light; display: flex; flex-direction: column;
+  width: calc(100% - 32px); max-width: 210mm; aspect-ratio: 210 / 297; margin: 24px auto 48px;
+  padding: clamp(24px, 7%, 60px) clamp(20px, 8%, 68px);
+  background: #fff; color: var(--sheet-text); border-top: 10px solid var(--sheet-primary);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .25); font-size: 16px; line-height: 1.55;
+  animation: fadein .3s ease;
+}
+.attest-sheet-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--sheet-border);
+}
+.attest-sheet-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; }
+.attest-sheet-brand svg { display: block; width: 34px; height: 34px; color: var(--sheet-primary); }
+.attest-sheet-org { font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sheet-muted); }
+.attest-sheet-body { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 28px 0; }
+.attest-sheet-kicker { font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sheet-accent); margin-bottom: 6px; }
+.attest-sheet-title { font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--sheet-primary); margin-bottom: 1.1em; }
+.attest-sheet-name {
+  font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; margin: .1em auto .5em; padding: 0 .5em .15em;
+  border-bottom: 2px solid var(--sheet-soft); word-break: break-word;
+}
+.attest-sheet-facts {
+  margin: 20px 0 0; text-align: left; border: 1px solid var(--sheet-border); border-radius: 8px; overflow: hidden;
+}
+.attest-sheet-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 16px; }
+.attest-sheet-facts > div + div { border-top: 1px solid var(--sheet-border); }
+.attest-sheet-facts dt { color: var(--sheet-muted); }
+.attest-sheet-facts dd { margin: 0; font-weight: 700; }
+.attest-sheet-foot { padding-top: 14px; border-top: 1px solid var(--sheet-border); font-size: .92rem; }
+.attest-sheet-foot p { margin: 0 0 6px; }
+.attest-sheet-foot .attest-sheet-note { margin: 0; font-size: .8rem; color: var(--sheet-muted); }
+@media (prefers-reduced-motion: reduce) { .attest-dialog[open], .attest-sheet { animation: none; } }
+
 /* ---------- Simulateur : client mail ---------- */
 .sim-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .sim-tabs button {
@@ -610,7 +686,7 @@ th { background: var(--surface-2); font-weight: 700; }
 .new-badges { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0; }
 
 /* ---------- Ressources ---------- */
-.search-input {
+.search-input, .form-input {
   width: 100%; padding: 12px 16px; font: inherit; border-radius: var(--radius-sm);
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
 }
@@ -635,5 +711,18 @@ th { background: var(--surface-2); font-weight: 700; }
   body { background: #fff; color: #000; font-size: 12pt; }
   .card { box-shadow: none; border-color: #999; break-inside: avoid; }
   .print-only { display: block !important; }
+
+  /* Attestation : pendant l'aperçu, SEULE l'attestation est imprimée, sur une seule page A4 */
+  body.attest-ouverte { display: block; min-height: 0; overflow: visible; background: #fff; }
+  body.attest-ouverte > :not(.attest-viewer) { display: none !important; }
+  .attest-viewer { position: static; overflow: visible; background: #fff; page: attestation; }
+  .attest-toolbar { display: none !important; }
+  .attest-viewer .attest-sheet {
+    width: auto; max-width: none; aspect-ratio: auto; min-height: 250mm; margin: 0;
+    padding: 12mm 14mm; box-shadow: none; animation: none; font-size: 11.5pt; break-inside: avoid;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
 }
 .print-only { display: none; }
+/* Page d'impression dédiée à l'attestation : A4 portrait (n'affecte pas les autres impressions du site) */
+@page attestation { size: A4 portrait; margin: 12mm; }
