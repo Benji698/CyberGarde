@@ -367,6 +367,10 @@ th { background: var(--surface-2); font-weight: 700; }
 .review-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
 .review-list li { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: .95rem; }
 .review-list li strong { display: block; }
+/* Mode entraînement (révision des erreurs) : couleur d'accent pour le distinguer du QCM officiel */
+.callout.entrainement { background: var(--accent-soft); border-color: transparent; margin: 0 0 18px; }
+.callout.entrainement .callout-title { color: var(--accent); }
+.score-ring.accent { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0); }
 
 /* ---------- Parcours salarié : attestation de fin de parcours ---------- */
 .attest-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; }
