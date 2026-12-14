@@ -6,7 +6,7 @@ Site statique (HTML/CSS/JavaScript, sans dépendance ni compilation) réalisé d
 
 | Parcours | Public | Contenu |
 |---|---|---|
-| **Salariés** (`salaries/`) | Non techniques | 12 fiches : phishing & ingénierie sociale, puis mots de passe/MFA, IA générative, télétravail, protection des données, sécurité physique, mises à jour. 4 simulateurs (chasse aux indices dans un faux mail, vrai ou piège, faux appel, tri d'une boîte de réception), QCM de 26 situations |
+| **Salariés** (`salaries/`) | Non techniques | 12 fiches : phishing & ingénierie sociale, puis mots de passe/MFA, IA générative, télétravail, protection des données, sécurité physique, mises à jour. 4 simulateurs (chasse aux indices dans un faux mail, vrai ou piège, faux appel, tri d'une boîte de réception), QCM de 26 situations avec révision des seules erreurs, attestation de fin de parcours imprimable |
 | **Étudiants IT** (`it/`) | Étudiants / techniciens | 5 niveaux (Stagiaire → Technicien → Admin sys → Analyste SOC → RSSI), chacun avec un cours et un scénario à embranchements : XP, jauge de menace, chronomètre à partir du niveau 3, 9 badges, déblocage à 70 % |
 | **Ressources** (`ressources.html`) | Tous | Contacts utiles (17Cyber, 33700…), fiche « 10 réflexes » imprimable, glossaire filtrable |
 
@@ -35,7 +35,9 @@ assets/css/style.css          Styles (variables de couleurs, thème sombre, resp
 assets/js/theme.js            Bascule clair/sombre
 assets/js/storage.js          Sauvegarde de la progression (localStorage)
 assets/js/ui.js               En-tête, pied de page, icônes, utilitaires
-assets/js/quiz-engine.js      Moteur de QCM
+assets/js/quiz-engine.js      Moteur de QCM (mode normal et mode entraînement sur les erreurs)
+assets/js/parcours-salarie.js Règles de validation du parcours salarié (source unique)
+assets/js/attestation.js      Attestation de fin de parcours (formulaire, aperçu, impression)
 assets/js/simulators.js       Simulateurs du parcours salarié
 assets/js/scenario-engine.js  Moteur de scénario du parcours IT (XP, menace, chrono, badges)
 assets/js/pages/              Script propre à chaque page (aucun JavaScript dans le HTML, pour la CSP)
